@@ -119,9 +119,18 @@ You can't watch playback or hear audio, so verify with stills, contact sheets an
 - `node <skill>/engine/audio.mjs <project>` → `<project>/final.mp4` (SFX + music + voice, ducking, -14 LUFS).
 - `python <skill>/scripts/deliver.py <project>` checks size, length, loudness, writes `build/sheet_final.jpg`, and
   makes `final_small.mp4` if the file is over 30 MB. Look at the final sheet.
-- Send the video (`final_small.mp4` if it exists, else `final.mp4`) with SendUserFile. Reply with a table of
-  time → line → what's on screen, what was simplified or exaggerated (and how the labels say so), honest weak spots,
-  and how to change things (a shot, the voice, a label). Offer tweaks or the next idea from the list.
+- Send the video (`final_small.mp4` if it exists, else `final.mp4`) after completing Stage 4.6.
+
+### 4.6 Post-render QA review (Hậu kiểm chất lượng video)
+Before delivering, run `python <skill>/scripts/qa_review.py <project>` to inspect the actual final MP4 (`final_small.mp4` or `final.mp4`), verify zero mid-video black frames, check video/audio streams and dB levels, and generate `build/sheet_qa.jpg`. Open `build/sheet_qa.jpg` and score the **6-point QA Checklist**:
+1. **Hình ảnh & Ánh sáng:** Không có khung hình đen (`blackdetect = 0`), không cháy sáng hay nhấp nháy.
+2. **Bố cục & Vật thể:** Không bị che khuất bởi cây/tường/mây, camera không xuyên vật thể.
+3. **Chữ & Phụ đề:** Phụ đề tiếng Việt (Unicode NFC, dấu thanh kiểu mới) rõ nét, không đè lên nhãn góc (`TAGS`).
+4. **Chuyển động & Nhịp cắt:** Cảnh chuyển khớp nhịp nghỉ lời thoại, đúng trọng tâm vật thể đang nói.
+5. **Nén & Kỹ thuật:** Đủ 1080p, 30 fps, có cả video + audio stream, bản chia sẻ ≤ 30 MB.
+6. **Âm thanh (báo cáo trung thực):** Vì agent không nghe trực tiếp được âm thanh, luôn báo cáo thông số `mean`/`max` dB và mời người dùng nghe kiểm tra giọng đọc (không nuốt từ, nhạc nền không lấn giọng).
+
+Reply with a table of time → line → what's on screen, what was simplified or exaggerated (and how the labels say so), QA checklist results, honest weak spots, and how to change things (a shot, the voice, a label). Offer tweaks or the next idea from the list.
 
 ## Rules
 
@@ -150,6 +159,7 @@ You can't watch playback or hear audio, so verify with stills, contact sheets an
 | debug camera | `node <skill>/engine/render.mjs <P> --scale 0.5 --stills 5 --query "cam=x,y,z,lx,ly,lz"` |
 | sound + mux | `node <skill>/engine/audio.mjs <P>` |
 | check + small copy | `python <skill>/scripts/deliver.py <P>` |
+| post-render QA | `python <skill>/scripts/qa_review.py <P>` |
 
 ## Files in this skill
 
@@ -160,7 +170,7 @@ You can't watch playback or hear audio, so verify with stills, contact sheets an
 | `engine/render.mjs`, `engine/audio.mjs` | frame-exact renderer (Edge/Chrome + GPU → MP4) and procedural SFX/music/voice mixer |
 | `scripts/voice_in.py` | uploaded voiceover → trimmed `voice.mp3` + per-word `words.json` (offline Parakeet timing) |
 | `scripts/free_voice.py` | free Edge neural TTS voice with exact word timing |
-| `scripts/check_script.py`, `check_ai_tells.py`, `new_project.py`, `sheet.py`, `deliver.py`, `setup.ps1`, `setup.sh` | helpers above |
+| `scripts/check_script.py`, `check_ai_tells.py`, `new_project.py`, `sheet.py`, `deliver.py`, `qa_review.py`, `setup.ps1`, `setup.sh` | helpers above |
 | `references/ideas-and-scripts.md` | what makes a good topic, the 10-idea format, audience age groups, script length and structure |
 | `references/vietnamese-natural-writing.md` | embedded `viet-tu-nhien` rules: natural Vietnamese tone, anti-AI filters, NFC Unicode, kiểu mới tone marks |
 | `references/voiceover.md` | VieNeu-TTS default, ElevenLabs settings, recording tips, finding the upload, reading voice_in's output |

@@ -31,7 +31,7 @@ Kỹ năng tạo video giải thích khoa học & cơ chế hoạt động bằn
 - `SKILL.md`: Hướng dẫn vận hành chính cho AI Agent.
 - `references/`: Tài liệu hướng dẫn kịch bản, đối tượng người xem, chuẩn tiếng Việt tự nhiên (`vietnamese-natural-writing.md`), lồng tiếng, dựng cảnh 3D và kinh nghiệm xử lý lỗi.
 - `engine/`: Bộ render GPU (`render.mjs`) và bộ trộn âm thanh/SFX/nhạc nền (`audio.mjs`).
-- `scripts/`: Các công cụ hỗ trợ (`new_project.py`, `check_script.py`, `check_ai_tells.py`, `voice_in.py`, `free_voice.py`, `sheet.py`, `deliver.py`).
+- `scripts/`: Các công cụ hỗ trợ (`new_project.py`, `check_script.py`, `check_ai_tells.py`, `voice_in.py`, `free_voice.py`, `sheet.py`, `deliver.py`, `qa_review.py`).
 - `templates/` & `examples/`: Mẫu khởi tạo `starter.html` và 2 dự án tham khảo (`microwave`, `wifi`).
 
 ## Tác giả & Bản quyền
