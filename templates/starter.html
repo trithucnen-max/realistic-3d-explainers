@@ -502,7 +502,7 @@ setSize(parseFloat(Q.get('scale') || (RENDER ? '1' : '0.5')));
 const SFX = [];
 { let segStart = 0;
   SHOTS.forEach((s, i) => { if (i === 0) return; const prev = SHOTS[i - 1], change = prev.set !== s.set;
-    SFX.push({ t: s.t0 - (change ? 0.35 : 0.2), type: 'whoosh', dur: change ? 0.9 : 0.6, gain: change ? 0.2 : 0.07 });
+    if (change) SFX.push({ t: s.t0 - 0.35, type: 'wash', gain: 0.09 });
     if (change && prev.set === 'room') { SFX.push({ t: segStart, type: 'birds', dur: s.t0 - segStart, gain: 0.025 }); }
     if (change && s.set === 'room') segStart = s.t0; });
   if (SHOTS.at(-1).set === 'room') SFX.push({ t: segStart, type: 'birds', dur: CFG.duration - segStart, gain: 0.025 });

@@ -124,7 +124,7 @@ After `voice_in.py`, read the line table it printed (or `build/words.json`). Pla
 `window.__info.sfx` is a list of events `{ t, type, gain, dur? }` synthesised by `engine/audio.mjs`; `music`
 is a generated bed. The voice is mixed on top, the bed ducks under it, the mix is mastered to -14 LUFS.
 
-Useful types (gain is linear, typical 0.03-0.3): `whoosh` (dur; on cuts, 0.07 same set / 0.2 into another world),
+Useful types (gain is linear, typical 0.03-0.3): `wash` (gentle 1.4s water-sweep transition on set cuts; preferred over `whoosh` for calm/kids explainers), `whoosh` (dur; fast air sweep),
 `tick` (rhythm, bounces, each flip), `pop` (a label or sign appears), `ding`, `clunk` (door, latch), `hum` (dur;
 machines running, mains hum), `zap` (dur; electricity), `blip`, `glitch`, `drip`, `splash`, `shower` (dur; sizzle,
 spray), `wind` (dur, fadeOut; airflow), `roomtone` (dur; constant bed), `birds` (dur; sunny room), `fridge`, `drawer`,
